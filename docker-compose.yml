@@ -1,0 +1,22 @@
+services:
+  backend:
+    build: ./backend
+    container_name: backend-server
+    ports:
+      - "3000:3000"
+    networks:
+      - fullstack-network
+    restart: unless-stopped
+  frontend:
+    build: ./frontend
+    container_name: frontend-client
+    ports:
+      - "5173:3000"
+    networks:
+      - fullstack-network
+    depends_on:
+      - backend
+    restart: unless-stopped
+networks:
+  fullstack-network:
+    driver: bridge
